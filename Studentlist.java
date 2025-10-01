@@ -1,14 +1,20 @@
 import java.util.ArrayList;
 
-public class Studentlist  {
+public class Studentlist implements Cloneable {
     
     ArrayList<Student>student=new ArrayList<Student>();
-    
-    // CONSTRUCTOR
+        
+    // METHODS
     public boolean Addstudent(Student other ){
+      if (!(student.contains(other))) {
         student.add(other);
         return true;
-    }
+      } 
+      else{ 
+        
+        return false;
+       }
+      }
     public boolean Removestudent(Student other){
       if (student.contains(other)) {
         student.remove(other); 
@@ -51,6 +57,32 @@ public class Studentlist  {
        
     }
 
+    public boolean SearchbyName(String other){
+             for (int index = 0; index < student.size(); index++) {
+              
+              if (student.get(index).getName().equalsIgnoreCase(other)) {
+                  return true;
+              }
+             }
+             return false;
+    }
+
+    // CLONED METHOD
+
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        Studentlist cloned=(Studentlist)super.clone();
+        cloned.student=new ArrayList<>();
+        for (int index = 0; index < student.size(); index++) {
+          Student info=student.get(index);
+          cloned.student.add(new Student(info));
+        }
+        return cloned;
+    }
+
+    
+    // TOSTRING METHOD
+    
     @Override
     public String toString() {
         String output="";

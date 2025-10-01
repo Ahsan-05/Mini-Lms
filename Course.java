@@ -16,6 +16,12 @@ public class Course {
         this.credithour=credithour;
     }
     
+    public Course(Course other){
+        this.name=other.name;
+        this.code=other.code;
+        this.credithour=other.credithour;
+    }
+    
     // SETTER
     public void setCourse(String name,String code,String credithour){
         this.name=name;
@@ -28,14 +34,17 @@ public class Course {
         return name;
     }
 
-    //  FOR SORTING PURPOSE
+    
     public String getcoursecode(){
         return code;
     }
     public String getCredithour(){
         return credithour;
     }
-    
+    // COMPARE METHOD FOR SORTING PURPOSE
+    public int compareToCourse(Course other){
+       return this.name.compareTo(other.name);
+    }
     
     // TO PRINT
     @Override
